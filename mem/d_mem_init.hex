@@ -1,0 +1,15 @@
+@1
+08 // 'S' Morse
+0F // 'O' Morse
+10 // 'H' Morse
+04 // 'I' Morse
+53 // 'S' ASCII
+4F // 'O' ASCII
+48 // 'H' ASCII
+49 // 'I' ASCII
+@A
+2D // '-' ASCII
+@B
+2E // '.' ASCII
+@C
+20 // ' ' ASCII
