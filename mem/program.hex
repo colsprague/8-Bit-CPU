@@ -1,0 +1,72 @@
+@00
+51  // 0x00: LDI mem adr 0 with 0x01
+40  // 0x01: Write 0x01 to d_mem[0]
+1D  // 0x02: load src with rx_avail
+97  // 0x03: Compare rx_avail to zero
+80  // 0x04: If identical, jump to address 2
+02  // 0x05
+1E  // 0x06: If not identical, load src with UART RX
+AA  // 0x07: Compare byte to '-'
+80  // 0x08: If same, jump to DASH (0x12)
+12  // 0x09
+AB  // 0x0A: Compare byte to '.'
+80  // 0x0B: If same, jump to DOT (0x18)
+18  // 0x0C
+AC  // 0x0D: Compare byte to ' '
+80  // 0x0E: If same, jump to SPACE (0x1D)
+1D  // 0x0F
+60  // 0x10: If none of above, poll rx_data again
+02  // 0x11
+
+10  // 0x12: DASH — Load src with pattern
+20  // 0x13: Add src to src (shift left by 1)
+21  // 0x14: Add 1 to src (signify dash)
+40  // 0x15: Store src to pattern
+60  // 0x16: Jump to poll again
+02  // 0x17
+
+10  // 0x18: DOT — Load src with pattern
+20  // 0x19: Add src to src
+40  // 0x1A: Store src to pattern
+60  // 0x1B: Jump to poll again
+02  // 0x1C
+
+10  // 0x1D: SPACE — Load src with FINAL pattern
+A1  // 0x1E: Compare pattern to 'S'
+80  // 0x1F: Jump to 'S' (0x2C)
+2C  // 0x20
+A2  // 0x21: Compare pattern to 'O'
+80  // 0x22: Jump to 'O' (0x31)
+31  // 0x23
+A3  // 0x24: Compare pattern to 'H'
+80  // 0x25: Jump to 'H' (0x36)
+36  // 0x26
+A4  // 0x27: Compare pattern to 'I'
+80  // 0x28: Jump to 'I' (0x3B)
+3B  // 0x29
+60  // 0x2A: Restart if no match
+00  // 0x2B
+
+15  // 0x2C: Load 'S' to source
+E0  // 0x2D: Output 'S'
+4F  // 0x2E: Send to UART TX
+60  // 0x2F: Reset
+00  // 0x30
+
+16  // 0x31: Load 'O' to source
+E0  // 0x32: Output 'O'
+4F  // 0x33: Send to UART TX
+60  // 0x34: Reset
+00  // 0x35
+
+17  // 0x36: Load 'H' to source
+E0  // 0x37: Output 'H'
+4F  // 0x38: Send to UART TX
+60  // 0x39: Reset
+00  // 0x3A
+
+18  // 0x3B: Load 'I' to source
+E0  // 0x3C: Output 'I'
+4F  // 0x3D: Send to UART TX
+60  // 0x3E: Reset
+00  // 0x3F
